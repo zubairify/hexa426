@@ -1,0 +1,138 @@
+JavaScript
+- Developed by Netscape for adding some dynamism into Web pages
+- Since ECMA 6 JavaScript started having data-types
+	- Initially it was a loosely types language
+- Its an interpreted language
+- Interpreted by the browser
+	- Browsers have JavaScript Engine
+		- Chrome engine is called V8
+		- I.E. engine is called Chakar
+		- Firefox engine is called Firemonkey
+* Google's V8 is the most optimised JS engine among all
+
+Node.js
+- Its a JavaScript Runtime Environment
+- Developed using C++
+- Has its own Object library
+* Node.js is not a browser
+- Developed in 2009 by Ryan Dahl 
+	- He realised the power of JavaScript
+	- And wanted to integrate it with other services
+		- Like File-System, Http, OS etc.
+	- He took the most powerful/optimised JS engine i.e. Chrome's V8
+	- And wrote the runtime environment around V8
+	- A new runtime for JavaScript is invented.
+
+Node REPL (Read-Eval-Print-Loop)
+
+Node provides a very powerful package manager called NPM
+NPM stands for Node Package Manager
+NPM helps in downloading and installing most of JS modules using CLI
+
+Since the introduction of Node.js developer started developing JavaScript modules/libraries
+	- To install and use them some manager/tool is required
+	- Hence NPM is doing that job of using third party tools and libraries
+
+Express JS
+- Web Application Framework
+- It provides simple API to build websites or application
+- Provices minimal interface to build web apps
+- It has lots of built-in tools required to build web apps
+- Express module is installed using NPM
+
+To install express module in application
+>npm install --save express
+
+www.shopper.com/api/v1/products
+www.shopper.com/api/v1/products/101
+www.shopper.com/api/v1/products?cat=Mobile
+www.shopper.com/api/v1/products?launch=2022
+www.shopper.com/api/v1/products/customer/9001
+www.shopper.com/api/v1/customers
+
+
+>md exp-demo
+>cd exp-demo
+>npx express-generator
+>npm install
+>npm start
+Default port is 3000
+
+>npm install pg
+	- Driver which help communicate with Postgres database from Node.js
+	- The database information can be kept inside a .env file for which following package is required
+		> npm i dotenv
+	- After installation add a .env file in project root and store database details.
+		- Which can be used to configure connection pool inside application
+
+
+Product
+Get: /api/v1/products
+Get: /api/v1/products/:code
+Post: /api/v1/products
+Delete: /api/v1/products/:code
+Get: /api/v1/products?priceMin=5000&priceMax=50000
+Get: /api/v1/products/priceAsc=true
+
+
+products.js
+getProducts()
+getProduct(code)
+addProduct(data)
+delProduct(code)
+
+productApi.js
+
+---------------------------------------------
+Book
+	- isbn
+	- title
+	- author
+	- genre
+	- price
+
+bookService.js
+- getBooks()
+- getBookByIsbn(isbn)
+- getBookByGenre(genre)
+- getBookByAuthor(author)
+- addBook()
+
+bookController.js
+- Get
+		- /api/v1/books
+		- /api/v1/books/:isbn
+		- /api/v1/books?title=:title
+		- /api/v1/books?author=:author
+		- /api/v1/books?genre=:genre
+- Post
+		- /api/v1/books
+
++ Include Winston and Morgan loggings
++ DB Configuration from .env file
+-----------------------------------------------
+Logging:
+	- It is basically used to log actions and events taking place in an application
+	- It helps in auditing the behaviour of the application
+	- There are levels of logs like (info, warning, error, severe,..)
+		- The critical most is considered first to resolve hence the patches are realesed to address the bugs
+
+Node.js uses 2 different loggers
+- Winston
+	- Its like a normal logger embedded into the code especially the functions 
+	- For every function it logs the behaviour either on console or file or both
+- Morgan
+	- It is used to log rest API requests
+		- There are 2 main types of log infos like Dev and Combined
+
+
+
+
+
+
+
+
+
+
+
+
