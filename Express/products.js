@@ -1,6 +1,7 @@
 import pg from 'pg';
 import winston from 'winston';
 const { Pool } = pg;
+const { query, validationResult } = require('express-validator');
 
 const logger = winston.createLogger({
     level: 'info',
@@ -32,10 +33,14 @@ const getProducts = async (req, res) => {
 
 const getProductByCode = async (req, res) => {
     logger.log('info', `Fetching product with code: ${req.params.code}`);
+    if(query('code').isEmpty()) {
+        return res.status(400).json({ error: 'Code parameter is required' });
+    }
     const { code } = req.params;
+
     try {
         const result = await pool.query('SELECT * FROM products WHERE code = $1', [code]);
-        if (result.rows.length === 0) {
+        if (result.isEmpty()) {
             return res.status(404).json({ error: 'Product not found' });
         }
         res.json(result.rows[0]);
